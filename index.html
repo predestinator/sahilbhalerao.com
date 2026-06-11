@@ -73,12 +73,32 @@ noscript .w{display:inline}
 /* ============ DECORATIONS (generic) ============ */
 .deco{position:absolute;pointer-events:none;font-family:'IBM Plex Mono',monospace}
 
+/* ============ LANGUAGE / SCRIPT SUPPORT ============ */
+:root{--fb-sans:sans-serif;--fb-serif:serif;--fb-mono:monospace;--fb-display:sans-serif}
+/* Arabic letters join; tracking would tear the word shapes apart */
+html[lang=ar] #quote,html[lang=ar] #quote .w{letter-spacing:0!important}
+html[dir=rtl] body[data-style=brutal] #quote,
+html[dir=rtl] body[data-style=terminal] #quote,
+html[dir=rtl] body[data-style=corrupt] #quote,
+html[dir=rtl] body[data-style=kinetic] #quote,
+html[dir=rtl] body[data-style=typewriter] #quote{text-align:right}
+html[dir=rtl] .term-head{direction:ltr;text-align:left}
+html[dir=rtl] #quote .drop{float:right;margin:.06em 0 -.05em .09em}
+/* stacked vowel marks need head-room the tight latin display sizes don't leave */
+html:is([lang=hi],[lang=mr],[lang=ar]) body:is([data-style=brutal],[data-style=maximal],
+  [data-style=clash],[data-style=outline],[data-style=swiss],[data-style=neon],
+  [data-style=vibrate],[data-style=concrete],[data-style=tilt],[data-style=gradient],
+  [data-style=liquid]) #quote{line-height:1.34}
+html:is([lang|=zh],[lang=ja]) body:is([data-style=brutal],[data-style=maximal],
+  [data-style=clash],[data-style=outline],[data-style=swiss],[data-style=neon],
+  [data-style=vibrate]) #quote{line-height:1.16}
+
 /* =========================================================
    1. SWISS
 ========================================================= */
 body[data-style=swiss]{background:#f2f1ed}
 body[data-style=swiss] #quote{
-  font-family:'Inter',sans-serif;font-weight:700;color:#111;
+  font-family:'Inter',var(--fb-sans);font-weight:700;color:#111;
   letter-spacing:-.022em;line-height:1.04;text-align:justify;
   --qw:1080px;
 }
@@ -87,7 +107,7 @@ body[data-style=swiss] #quote .dot{color:var(--accent,#e2231a)}
 .swiss-rule{top:8dvh;left:9vw;height:3px;width:82vw;background:#111;
   transform-origin:left;animation:swissrule 1.1s cubic-bezier(.2,.8,.2,1) .1s both}
 @keyframes swissrule{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-.swiss-label{top:calc(8dvh + 18px);left:9vw;font-size:11px;font-family:'Inter',sans-serif;
+.swiss-label{top:calc(8dvh + 18px);left:9vw;font-size:11px;font-family:'Inter',var(--fb-sans);
   font-weight:700;letter-spacing:.19em;color:#111;text-transform:uppercase}
 .swiss-label b{color:var(--accent,#e2231a)}
 
@@ -97,7 +117,7 @@ body[data-style=swiss] #quote .dot{color:var(--accent,#e2231a)}
 body[data-style=brutal]{background:#fff}
 body[data-style=brutal] #stage{border:12px solid #000}
 body[data-style=brutal] #quote{
-  font-family:'Archivo Black','Archivo',sans-serif;font-weight:900;color:#000;
+  font-family:'Archivo Black','Archivo',var(--fb-display);font-weight:900;color:#000;
   text-transform:uppercase;line-height:.93;letter-spacing:-.005em;text-align:left;
   --qw:1180px;
 }
@@ -115,21 +135,21 @@ body[data-style=editorial] #stage::before{
   content:"";position:absolute;inset:0;
   background:repeating-linear-gradient(#0000 0 38px,#00000008 38px 39px)}
 body[data-style=editorial] #quote{
-  font-family:'Source Serif 4',serif;font-weight:400;color:#1a1714;
+  font-family:'Source Serif 4',var(--fb-serif);font-weight:400;color:#1a1714;
   line-height:1.34;text-align:justify;column-count:2;column-gap:3.4em;
   column-rule:1px solid #0000002a;--qw:1320px;
 }
 body[data-style=editorial] #quote .drop{
-  font-family:'Playfair Display',serif;font-weight:900;float:left;
+  font-family:'Playfair Display',var(--fb-serif);font-weight:900;float:left;
   font-size:3.05em;line-height:.82;margin:.06em .09em -.05em 0;color:var(--drop,#1a1714)}
 body[data-style=editorial] #quote .pil{color:#9b1b1b;font-weight:700}
 .ed-mast{top:6dvh;left:0;width:100%;text-align:center;color:#1a1714;
-  font-family:'Playfair Display',serif;font-weight:700}
+  font-family:'Playfair Display',var(--fb-serif);font-weight:700}
 .ed-mast .ttl{font-size:13px;letter-spacing:.34em;text-transform:uppercase;
-  font-family:'Inter',sans-serif;font-weight:700}
+  font-family:'Inter',var(--fb-sans);font-weight:700}
 .ed-mast .ln{height:1px;background:#1a1714;margin:7px 14vw;}
 .ed-mast .ln.thin{height:1px;margin-top:3px}
-.ed-folio{bottom:6dvh;font-size:12px;color:#1a1714;font-family:'Source Serif 4',serif}
+.ed-folio{bottom:6dvh;font-size:12px;color:#1a1714;font-family:'Source Serif 4',var(--fb-serif)}
 .ed-folio.l{left:9vw}.ed-folio.r{right:9vw}
 
 /* =========================================================
@@ -148,12 +168,12 @@ body[data-style=terminal] #stage::after{
 @keyframes crtflick{0%,100%{opacity:.9}50%{opacity:1}}
 body[data-style=terminal] #fitwrap{text-align:left}
 body[data-style=terminal] .term-head{
-  font-family:'JetBrains Mono',monospace;font-size:30px;color:#2e7d32;
+  font-family:'JetBrains Mono',var(--fb-mono);font-size:30px;color:#2e7d32;
   margin-bottom:.7em;white-space:nowrap;
   animation:wreveal .5s ease .04s both}
 body[data-style=terminal] .term-head b{color:var(--phos,#33ff66)}
 body[data-style=terminal] #quote{
-  font-family:'JetBrains Mono',monospace;font-weight:400;
+  font-family:'JetBrains Mono',var(--fb-mono);font-weight:400;
   color:var(--phos,#33ff66);line-height:1.5;text-align:left;--qw:1000px;
   text-shadow:0 0 8px var(--phosglow,#33ff6688)}
 .term-cur{display:inline-block;width:.62em;height:1.05em;
@@ -175,7 +195,7 @@ body[data-style=blueprint] #stage::before{
   animation:bpan 40s linear infinite}
 @keyframes bpan{to{transform:translate(28px,28px)}}
 body[data-style=blueprint] #quote{
-  font-family:'IBM Plex Mono',monospace;font-weight:500;color:#f4f8ff;
+  font-family:'IBM Plex Mono',var(--fb-mono);font-weight:500;color:#f4f8ff;
   text-transform:uppercase;letter-spacing:.05em;line-height:1.6;
   text-align:center;--qw:1040px;animation:bptype 8s ease-in-out infinite}
 @keyframes bptype{0%,100%{letter-spacing:.05em}50%{letter-spacing:.062em}}
@@ -198,7 +218,7 @@ body[data-style=blueprint] #fitwrap::before{
 ========================================================= */
 body[data-style=void]{background:#000}
 body[data-style=void] #quote{
-  font-family:'Space Grotesk',sans-serif;font-weight:300;color:#b6b6b6;
+  font-family:'Space Grotesk',var(--fb-sans);font-weight:300;color:#b6b6b6;
   letter-spacing:.012em;line-height:1.72;text-align:center;--qw:560px;
   animation:voidbreath 16s ease-in-out infinite}
 @keyframes voidbreath{0%,100%{opacity:.7}50%{opacity:.94}}
@@ -220,7 +240,7 @@ body[data-style=rgbsplit] #stage::after{
   content:"";position:absolute;inset:0;pointer-events:none;
   background:radial-gradient(ellipse at center,#0000 50%,#000c 100%)}
 body[data-style=rgbsplit] #quote{
-  font-family:'Space Mono',monospace;font-weight:700;color:#f0f0f0;
+  font-family:'Space Mono',var(--fb-mono);font-weight:700;color:#f0f0f0;
   text-transform:uppercase;letter-spacing:.02em;line-height:1.45;
   text-align:justify;--qw:1080px;
   animation:rgb var(--rgbdur,2.4s) linear infinite}
@@ -261,7 +281,7 @@ body[data-style=maximal] #stage::before{
   animation:spin 40s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 body[data-style=maximal] #quote{
-  font-family:'Archivo Black',sans-serif;text-transform:uppercase;
+  font-family:'Archivo Black',var(--fb-display);text-transform:uppercase;
   line-height:.92;text-align:center;--qw:1300px}
 body[data-style=maximal] .w{
   display:inline-block;margin:.04em .18em;
@@ -284,7 +304,7 @@ body[data-style=vibrate] #stage::before{
   animation:vgrid 9s linear infinite}
 @keyframes vgrid{to{transform:translate(44px,0)}}
 body[data-style=vibrate] #quote{
-  font-family:'Inter',sans-serif;font-weight:900;color:#ededed;
+  font-family:'Inter',var(--fb-sans);font-weight:900;color:#ededed;
   letter-spacing:-.012em;line-height:1.08;text-align:justify;--qw:1040px;
   animation:jitter .16s steps(2) infinite,lurch var(--li,6s) ease-in-out infinite}
 body[data-style=vibrate] #quote .red{color:#ff2d2d}
@@ -307,7 +327,7 @@ body[data-style=corrupt] #stage::after{
   animation:roll 6s linear infinite}
 @keyframes roll{from{top:-34%}to{top:100%}}
 body[data-style=corrupt] #quote{
-  font-family:'VT323',monospace;color:#ffae42;text-transform:uppercase;
+  font-family:'VT323',var(--fb-mono);color:#ffae42;text-transform:uppercase;
   letter-spacing:.05em;line-height:1.35;text-align:left;--qw:1120px;
   text-shadow:0 0 6px #ffae42aa,0 0 16px #ff7a0066}
 body[data-style=corrupt] .w.glx{color:#33e0ff;text-shadow:0 0 10px #33e0ff}
@@ -316,7 +336,7 @@ body[data-style=corrupt] .w.glx{color:#33e0ff;text-shadow:0 0 10px #33e0ff}
    12. CLASH
 ========================================================= */
 body[data-style=clash] #quote{
-  font-family:'Bebas Neue',sans-serif;text-transform:uppercase;
+  font-family:'Bebas Neue',var(--fb-display);text-transform:uppercase;
   letter-spacing:.04em;line-height:.94;text-align:justify;--qw:1040px;
   color:var(--fg,#00ffff);
   animation:buzz .2s steps(2) infinite,breathe 10s ease-in-out infinite}
@@ -340,7 +360,7 @@ body[data-style=neon] #stage::after{
   background:radial-gradient(ellipse 60% 45% at 50% 50%,
     color-mix(in srgb,var(--tube,#0ff) 16%,#0000),#0000 70%)}
 body[data-style=neon] #quote{
-  font-family:'Bebas Neue',sans-serif;text-transform:uppercase;
+  font-family:'Bebas Neue',var(--fb-display);text-transform:uppercase;
   letter-spacing:.05em;line-height:1.07;text-align:center;--qw:1140px;
   color:var(--tube,#0ff);transform:rotate(-2deg);
   text-shadow:0 0 4px var(--tube,#0ff),0 0 11px var(--tube,#0ff),
@@ -373,7 +393,7 @@ body[data-style=synthwave] #stage{
   animation:swroll var(--swspd,12s) linear infinite}
 @keyframes swroll{to{background-position:0 8vh,0 8vh}}
 body[data-style=synthwave] #quote{
-  font-family:'Orbitron',sans-serif;font-weight:900;color:#fff;
+  font-family:'Orbitron',var(--fb-display);font-weight:900;color:#fff;
   text-transform:uppercase;letter-spacing:.05em;line-height:1.3;
   text-align:center;--qw:1140px;
   text-shadow:-2px 0 #ff2bd1,2px 0 #00e5ff,0 0 18px #ffffff66}
@@ -387,7 +407,7 @@ body[data-style=kinetic]{background:#16151a}
 body[data-style=kinetic] #stage{animation:reveal .5s ease .04s forwards,khue 30s ease-in-out infinite}
 @keyframes khue{0%,100%{filter:hue-rotate(-6deg)}50%{filter:hue-rotate(6deg)}}
 body[data-style=kinetic] #quote{
-  font-family:'Fraunces',serif;font-style:italic;font-weight:400;
+  font-family:'Fraunces',var(--fb-serif);font-style:italic;font-weight:400;
   color:#f4efe6;line-height:1.46;text-align:left;--qw:820px}
 body[data-style=kinetic] #quote .accent{color:#ff7a6b}
 
@@ -404,7 +424,7 @@ body[data-style=liquid] #stage::before{
 @keyframes lgmove{0%,100%{transform:translate(0,0)}50%{transform:translate(4%,-3%)}}
 @keyframes lghue{from{filter:blur(40px) hue-rotate(0)}to{filter:blur(40px) hue-rotate(50deg)}}
 body[data-style=liquid] #quote{
-  font-family:'Poppins',sans-serif;font-weight:700;color:#eafdfb;
+  font-family:'Poppins',var(--fb-sans);font-weight:700;color:#eafdfb;
   text-transform:lowercase;letter-spacing:-.01em;line-height:1.24;
   text-align:center;--qw:1000px;filter:url(#goo);
   animation:wobble 9s ease-in-out infinite,lqin 1.2s ease both}
@@ -421,7 +441,7 @@ body[data-style=concrete] #stage::before{
   background:repeating-linear-gradient(#0000 0 30px,#1a1a1a10 30px 31px),
             repeating-linear-gradient(90deg,#0000 0 30px,#1a1a1a10 30px 31px)}
 body[data-style=concrete] #quote{
-  font-family:'Space Mono',monospace;color:#1a1a1a;
+  font-family:'Space Mono',var(--fb-mono);color:#1a1a1a;
   text-transform:uppercase;line-height:1.15;text-align:center;--qw:1100px}
 body[data-style=concrete] .w{display:inline-block;margin:.05em .22em;vertical-align:middle}
 body[data-style=concrete] .w.silos{display:block;font-size:.8em;line-height:1.1;margin:.1em auto}
@@ -457,7 +477,7 @@ body[data-style=cinema] #stage{
   animation:leak 14s ease-in-out infinite}
 @keyframes leak{0%,100%{opacity:.5}50%{opacity:.95}}
 body[data-style=cinema] #quote{
-  font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:500;
+  font-family:'Cormorant Garamond',var(--fb-serif);font-style:italic;font-weight:500;
   color:#e8e2d4;letter-spacing:.02em;line-height:1.5;text-align:center;--qw:1020px;
   animation:cinfade 1.5s ease both,cinflick 5s ease-in-out infinite}
 @keyframes cinfade{from{opacity:0;transform:scale(1.04)}to{opacity:1;transform:scale(1)}}
@@ -474,7 +494,7 @@ body[data-style=spotlight] #stage::before{content:"";position:absolute;inset:-12
 body[data-style=spotlight] #stage::after{content:"";position:absolute;inset:0;
   background:radial-gradient(ellipse at center,#0000 42%,#000d 100%)}
 body[data-style=spotlight] #quote{
-  font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:500;
+  font-family:'Cormorant Garamond',var(--fb-serif);font-style:italic;font-weight:500;
   color:#d2d2d2;letter-spacing:.014em;line-height:1.5;text-align:center;--qw:980px;
   text-shadow:0 0 34px #ffffff22}
 
@@ -482,7 +502,7 @@ body[data-style=spotlight] #quote{
    20. OUTLINE
 ========================================================= */
 body[data-style=outline] #quote{
-  font-family:'Archivo Black',sans-serif;text-transform:uppercase;
+  font-family:'Archivo Black',var(--fb-display);text-transform:uppercase;
   line-height:.98;letter-spacing:.004em;text-align:center;--qw:1120px;
   color:transparent;-webkit-text-stroke:1.7px var(--ink,#fff);
   animation:outpulse 8s ease-in-out infinite}
@@ -494,7 +514,7 @@ body[data-style=outline] #quote{
 ========================================================= */
 body[data-style=gradient]{background:#0b0b11}
 body[data-style=gradient] #quote{
-  font-family:'Poppins',sans-serif;font-weight:700;
+  font-family:'Poppins',var(--fb-sans);font-weight:700;
   letter-spacing:-.012em;line-height:1.22;text-align:center;--qw:1040px;
   background:linear-gradient(115deg,var(--g1,#7b5cff),var(--g2,#16d6c4),
     var(--g3,#ff5ea8),var(--g1,#7b5cff));
@@ -514,7 +534,7 @@ body[data-style=typewriter] #stage::after{content:"";position:absolute;inset:0;
   background:radial-gradient(ellipse at center,#0000 58%,#0000001f 100%)}
 body[data-style=typewriter] #fitwrap{text-align:left}
 body[data-style=typewriter] #quote{
-  font-family:'Special Elite',monospace;color:#23201b;
+  font-family:'Special Elite',var(--fb-mono);color:#23201b;
   line-height:1.85;text-align:left;--qw:880px}
 .tw-cur{display:inline-block;width:.5em;height:1.05em;background:#23201b;
   vertical-align:-.16em;margin-left:.06em;animation:blink 1.06s steps(2) infinite}
@@ -533,7 +553,7 @@ body[data-style=aurora] #stage::before{content:"";position:absolute;inset:-25%;
 @keyframes aur{0%,100%{transform:translate(0,0) scale(1)}
   50%{transform:translate(3%,-4%) scale(1.09)}}
 body[data-style=aurora] #quote{
-  font-family:'Cormorant Garamond',serif;font-weight:500;
+  font-family:'Cormorant Garamond',var(--fb-serif);font-weight:500;
   color:#e9ecf5;letter-spacing:.012em;line-height:1.54;text-align:center;--qw:980px;
   text-shadow:0 0 28px #6fb9ff3a}
 
@@ -545,7 +565,7 @@ body[data-style=tilt] #stage::before{content:"";position:absolute;inset:0;
   background:repeating-linear-gradient(#ffffff08 0 1px,#0000 1px 46px),
             repeating-linear-gradient(90deg,#ffffff08 0 1px,#0000 1px 46px)}
 body[data-style=tilt] #quote{
-  font-family:'Inter',sans-serif;font-weight:800;color:#e8e9ee;
+  font-family:'Inter',var(--fb-sans);font-weight:800;color:#e8e9ee;
   letter-spacing:-.016em;line-height:1.18;text-align:center;--qw:1000px;
   animation:tiltsway 13s ease-in-out infinite}
 @keyframes tiltsway{
@@ -598,10 +618,90 @@ body[data-style=tilt] #quote{
 <script>
 (function(){
 "use strict";
-var QUOTE="Humans spend enormous amounts of energy translating between silos: "+
- "renaming, reorganizing, re-entering, explaining context again, duplicating "+
- "decisions, routing information manually, carrying intent across systems. "+
- "That friction becomes invisible because civilization normalized it.";
+/* the same sentence, eleven audiences — translated into each audience's own
+   terms (never transliterated), held to the same length as the original */
+var QUOTES=[
+ {c:"en",
+  t:"Humans spend enormous amounts of energy translating between silos: "+
+    "renaming, reorganizing, re-entering, explaining context again, duplicating "+
+    "decisions, routing information manually, carrying intent across systems. "+
+    "That friction becomes invisible because civilization normalized it.",
+  m:{silos:"silos",friction:"friction",invisible:"invisible",energy:"energy",
+     intent:"intent",duplicating:"duplicating",decisions:"decisions"}},
+ {c:"es",
+  t:"Los humanos gastan enormes cantidades de energía traduciendo entre silos: "+
+    "renombrar, reorganizar, reingresar, reexplicar el contexto, duplicar "+
+    "decisiones, enrutar la información a mano, llevar la intención de un "+
+    "sistema a otro. Esa fricción se volvió invisible porque la civilización "+
+    "la normalizó.",
+  m:{silos:"silos",friction:"fricción",invisible:"invisible",energy:"energía",
+     intent:"intención",duplicating:"duplicar",decisions:"decisiones"}},
+ {c:"pt",
+  t:"Os humanos gastam quantidades enormes de energia traduzindo entre silos: "+
+    "renomear, reorganizar, redigitar, explicar o contexto de novo, duplicar "+
+    "decisões, encaminhar informação na mão, carregar a intenção de um sistema "+
+    "a outro. Esse atrito ficou invisível porque a civilização o normalizou.",
+  m:{silos:"silos",friction:"atrito",invisible:"invisível",energy:"energia",
+     intent:"intenção",duplicating:"duplicar",decisions:"decisões"}},
+ {c:"fr",
+  t:"Les humains dépensent une énergie énorme à traduire entre les silos : "+
+    "renommer, réorganiser, ressaisir, réexpliquer le contexte, dupliquer les "+
+    "décisions, router l'information à la main, porter l'intention d'un "+
+    "système à l'autre. Cette friction devient invisible car la civilisation "+
+    "l'a normalisée.",
+  m:{silos:"silos",friction:"friction",invisible:"invisible",energy:"énergie",
+     intent:"l'intention",duplicating:"dupliquer",decisions:"décisions"}},
+ {c:"de",
+  t:"Menschen verbrauchen Unmengen Energie, um zwischen Silos zu übersetzen: "+
+    "umbenennen, umräumen, neu eingeben, Kontext erneut erklären, "+
+    "Entscheidungen doppelt treffen, Informationen von Hand weiterleiten, "+
+    "Absicht von System zu System tragen. Diese Reibung wurde unsichtbar, "+
+    "weil die Zivilisation sie normalisiert hat.",
+  m:{silos:"Silos",friction:"Reibung",invisible:"unsichtbar",energy:"Energie",
+     intent:"Absicht",duplicating:"doppelt",decisions:"Entscheidungen"}},
+ {c:"ru",
+  t:"Люди тратят массу энергии на перевод между замкнутыми отсеками: "+
+    "переименовать, переложить, ввести заново, снова объяснить контекст, "+
+    "дублировать решения, вручную переслать информацию, перенести замысел "+
+    "из системы в систему. Это трение стало невидимым, потому что цивилизация "+
+    "сделала его нормой.",
+  m:{silos:"отсеками",friction:"трение",invisible:"невидимым",energy:"энергии",
+     intent:"замысел",duplicating:"дублировать",decisions:"решения"}},
+ {c:"ar",dir:"rtl",
+  t:"ينفق البشر مقادير هائلة من الطاقة في الترجمة بين الجزر المعزولة: "+
+    "إعادة تسمية، وإعادة ترتيب، وإعادة إدخال، وشرح السياق مرة أخرى، وتكرار "+
+    "القرارات، وتمرير المعلومات يدويًا، وحمل القصد من نظام إلى نظام. "+
+    "ذلك الاحتكاك صار غير مرئي لأن الحضارة جعلته أمرًا طبيعيًا.",
+  m:{silos:"المعزولة",friction:"الاحتكاك",invisible:"مرئي",energy:"الطاقة",
+     intent:"القصد",duplicating:"وتكرار",decisions:"القرارات"}},
+ {c:"hi",
+  t:"इंसान अलग-थलग ख़ानों के बीच अनुवाद करने में बेहिसाब ऊर्जा खर्च करते हैं: "+
+    "नाम बदलना, फिर से जमाना, दोबारा भरना, संदर्भ फिर से समझाना, फ़ैसले दोहराना, "+
+    "जानकारी हाथ से पहुँचाना, इरादा एक प्रणाली से दूसरी तक ढोना। "+
+    "वह घर्षण अदृश्य हो गया क्योंकि सभ्यता ने उसे सामान्य मान लिया।",
+  m:{silos:"ख़ानों",friction:"घर्षण",invisible:"अदृश्य",energy:"ऊर्जा",
+     intent:"इरादा",duplicating:"दोहराना",decisions:"फ़ैसले"}},
+ {c:"mr",
+  t:"माणसं बंद कप्प्यांमध्ये भाषांतर करण्यात प्रचंड ऊर्जा खर्च करतात: "+
+    "नावं बदलणं, पुन्हा मांडणं, पुन्हा भरणं, संदर्भ परत समजावणं, निर्णय दुबार "+
+    "घेणं, माहिती हातानं पोहोचवणं, हेतू एका यंत्रणेतून दुसरीत वाहून नेणं. "+
+    "ते घर्षण अदृश्य झालं, कारण संस्कृतीनं त्याला सवयीचं करून टाकलं.",
+  m:{silos:"कप्प्यांमध्ये",friction:"घर्षण",invisible:"अदृश्य",energy:"ऊर्जा",
+     intent:"हेतू",duplicating:"दुबार",decisions:"निर्णय"}},
+ {c:"zh-Hans",cjk:1,
+  t:"人类耗费巨大的精力在信息孤岛之间做翻译：改名、重排、重新录入、"+
+    "再次解释来龙去脉、重复做决定、手动传递信息、把意图从一个系统搬到"+
+    "另一个系统。这种摩擦变得无形，因为文明早已把它当成了常态。",
+  m:{silos:"孤岛",friction:"摩擦",invisible:"无形",energy:"精力",
+     intent:"意图",duplicating:"重复",decisions:"决定"}},
+ {c:"ja",cjk:1,
+  t:"人間は縦割りの壁を越えて翻訳するために膨大なエネルギーを費やしている。"+
+    "名前を付け直し、並べ直し、もう一度入力し、文脈を改めて説明し、決定を"+
+    "重複させ、情報を手作業で回し、意図をシステムからシステムへと運ぶ。"+
+    "その摩擦は、文明が当たり前にしてしまったせいで、もう見えない。",
+  m:{silos:"縦割り",friction:"摩擦",invisible:"見えない",energy:"エネルギー",
+     intent:"意図",duplicating:"重複",decisions:"決定"}}
+];
 
 var STYLES=["swiss","brutal","editorial","terminal","blueprint","void",
  "rgbsplit","ransom","maximal","vibrate","corrupt","clash","neon","synthwave",
@@ -622,15 +722,101 @@ var PAD={
 
 var rand=function(a,b){return a+Math.random()*(b-a);};
 var pick=function(a){return a[Math.floor(Math.random()*a.length)];};
-var words=QUOTE.split(" ");
-function clean(w){return w.replace(/[^a-z]/gi,"").toLowerCase();}
+var qp=function(k){var m=location.search.match(new RegExp("[?&]"+k+"=([^&]+)"));
+  return m?decodeURIComponent(m[1]):null;};
 
-/* pick a style, never repeating the immediately previous one */
-var prev=null;
+/* strip punctuation/symbols so word matching works in any script */
+var PUNCT;try{PUNCT=new RegExp("[\\p{P}\\p{S}]+","gu");}
+catch(e){PUNCT=/[^\wÀ-￿]+/g;}
+function norm(w){return (w||"").replace(PUNCT,"").toLowerCase();}
+var LRX;try{LRX=new RegExp("\\p{L}","u");}catch(e){LRX=/[a-z]/i;}
+
+/* pick a language, never repeating the previous one (?l=xx forces) */
+var qlang=qp("l"),prevL=null,Q=null;
+try{prevL=sessionStorage.getItem("lastLang");}catch(e){}
+QUOTES.forEach(function(q){if(q.c===qlang)Q=q;});
+if(!Q){
+  var lpool=QUOTES.filter(function(q){return q.c!==prevL;});
+  Q=pick(lpool.length?lpool:QUOTES);
+  try{sessionStorage.setItem("lastLang",Q.c);}catch(e){}
+}
+document.documentElement.lang=Q.c;
+if(Q.dir==="rtl")document.documentElement.dir="rtl";
+
+/* script coverage: fonts + fallback stacks for the picked language only */
+var XFONTS={
+ hi:["Noto+Sans+Devanagari:wght@400;700;900","Noto+Serif+Devanagari:wght@400;700"],
+ ar:["Noto+Sans+Arabic:wght@400;700;900","Noto+Naskh+Arabic:wght@400;700",
+     "Noto+Kufi+Arabic:wght@400;700"],
+ "zh-Hans":["Noto+Sans+SC:wght@400;700;900","Noto+Serif+SC:wght@500;700"],
+ ja:["Noto+Sans+JP:wght@400;700;900","Noto+Serif+JP:wght@500;700"],
+ ru:["Oswald:wght@500;700"]
+};
+XFONTS.mr=XFONTS.hi;
+var XVARS={
+ hi:{sans:"'Noto Sans Devanagari',sans-serif",serif:"'Noto Serif Devanagari',serif",
+     mono:"'Noto Sans Devanagari',monospace",display:"'Noto Sans Devanagari',sans-serif"},
+ ar:{sans:"'Noto Sans Arabic',sans-serif",serif:"'Noto Naskh Arabic',serif",
+     mono:"'Noto Kufi Arabic',monospace",display:"'Noto Kufi Arabic',sans-serif"},
+ "zh-Hans":{sans:"'Noto Sans SC',sans-serif",serif:"'Noto Serif SC',serif",
+     mono:"'Noto Sans SC',monospace",display:"'Noto Sans SC',sans-serif"},
+ ja:{sans:"'Noto Sans JP',sans-serif",serif:"'Noto Serif JP',serif",
+     mono:"'Noto Sans JP',monospace",display:"'Noto Sans JP',sans-serif"},
+ ru:{sans:"'Inter',sans-serif",serif:"'Playfair Display',serif",
+     mono:"'JetBrains Mono',monospace",display:"'Oswald',sans-serif"}
+};
+XVARS.mr=XVARS.hi;
+(function(){
+  var fam=XFONTS[Q.c],v=XVARS[Q.c],k;
+  if(fam){
+    var l=document.createElement("link");l.rel="stylesheet";
+    l.href="https://fonts.googleapis.com/css2?family="+
+      fam.join("&family=")+"&display=swap";
+    document.head.appendChild(l);
+  }
+  if(v)for(k in v)document.documentElement.style.setProperty("--fb-"+k,v[k]);
+})();
+
+/* does token `w` carry the semantic mark `key` in this language? */
+function isMark(w,key){
+  var t=Q.m[key];if(!t)return false;
+  var a=norm(w),b=norm(t);
+  if(!a||!b)return false;
+  if(a===b)return true;
+  return !!Q.cjk&&a.length>1&&b.length>1&&
+    (a.indexOf(b)>=0||b.indexOf(a)>=0);
+}
+
+/* split into reveal tokens; CJK has no spaces, so segment by word.
+   stray punctuation rides with the token before it */
+function tokenize(text){
+  var segs;
+  if(Q.cjk){
+    segs=null;
+    try{
+      var it=new Intl.Segmenter(Q.c,{granularity:"word"})
+        .segment(text)[Symbol.iterator](),r;
+      segs=[];
+      while(!(r=it.next()).done)segs.push(r.value.segment);
+    }catch(e){segs=text.split("");}
+  }else segs=text.split(" ");
+  var out=[];
+  segs.forEach(function(s){
+    if(norm(s))out.push(s);
+    else if(out.length)out[out.length-1]+=(Q.cjk?"":" ")+s;
+    else out.push(s);
+  });
+  return out;
+}
+var words=tokenize(Q.t);
+var JOIN=Q.cjk?"":" ";
+
+/* pick a style, never repeating the immediately previous one (?s=xx forces) */
+var qstyle=qp("s"),prev=null;
 try{prev=sessionStorage.getItem("lastStyle");}catch(e){}
 var pool=STYLES.filter(function(s){return s!==prev;});
-var style=pick(pool.length?pool:STYLES);
-try{sessionStorage.setItem("lastStyle",style);}catch(e){}
+var style=STYLES.indexOf(qstyle)>=0?qstyle:pick(pool.length?pool:STYLES);
+if(style!==qstyle)try{sessionStorage.setItem("lastStyle",style);}catch(e){}
 document.body.dataset.style=style;
 
 var quote=document.getElementById("quote");
@@ -641,7 +827,7 @@ var stage=document.getElementById("stage");
 function basicRender(){
   quote.innerHTML=words.map(function(w){
     return '<span class="w">'+w+'</span>';
-  }).join(" ");
+  }).join(JOIN);
 }
 
 /* ============ PER-STYLE SETUP ============ */
@@ -652,7 +838,7 @@ var setups={
    document.body.style.setProperty("--accent",ac);
    var spans=quote.querySelectorAll(".w");
    var last=spans[spans.length-1];
-   last.innerHTML=last.textContent.replace(/\.$/,'<span class="dot">.</span>');
+   last.innerHTML=last.textContent.replace(/([.。।])\s*$/,'<span class="dot">$1</span>');
    var rule=mk("deco swiss-rule");var lab=mk("deco swiss-label");
    lab.innerHTML='<b>—</b> &nbsp;INFORMATION FRICTION / FIG. 01';
    stage.appendChild(rule);stage.appendChild(lab);
@@ -675,9 +861,11 @@ var setups={
    spans[0].classList.add("drop");
    var dc=pick(["#1a1714","#9b1b1b"]);
    document.body.style.setProperty("--drop",dc);
+   var marked=false;
    spans.forEach(function(s){
-     if(/silos:/.test(s.textContent)){
-       s.innerHTML=s.innerHTML.replace(":",':<span class="pil"> ¶</span>');
+     if(!marked&&/[:：]$/.test(s.textContent)){
+       marked=true;
+       s.innerHTML=s.innerHTML.replace(/([:：])$/,'$1<span class="pil"> ¶</span>');
      }
    });
    var roman=["I","II","III","IV","V","VI","VII","VIII","IX"];
@@ -737,9 +925,9 @@ var setups={
    var chips=["#b5302a","#caa023","#2c3e8c","#7a5c33","#3a3a3a"];
    quote.innerHTML=words.map(function(w){
      return '<span class="w">'+w+'</span>';
-   }).join(" ");
+   }).join(JOIN);
    quote.querySelectorAll(".w").forEach(function(s){
-     s.style.fontFamily=pick(fonts);
+     s.style.fontFamily=pick(fonts)+",var(--fb-display)";
      s.style.fontSize=rand(.7,1.6).toFixed(2)+"em";
      s.style.setProperty("--rot",rand(-14,14).toFixed(1)+"deg");
      s.style.setProperty("--tw",rand(5,11).toFixed(1)+"s");
@@ -755,7 +943,7 @@ var setups={
    var hues=[8,150,210,320,55,275];
    quote.innerHTML=words.map(function(w){
      return '<span class="w">'+w+'</span>';
-   }).join(" ");
+   }).join(JOIN);
    quote.querySelectorAll(".w").forEach(function(s){
      s.style.fontSize=rand(.7,1.5).toFixed(2)+"em";
      s.style.setProperty("--rot",rand(-14,14).toFixed(1)+"deg");
@@ -782,7 +970,7 @@ var setups={
        var orig=s.textContent;s.dataset.busy="1";s.classList.add("glx");
        var arr=orig.split("");
        for(var j=0;j<arr.length;j++){
-         if(/[a-z]/i.test(arr[j])&&Math.random()<.5)
+         if(LRX.test(arr[j])&&Math.random()<.5)
            arr[j]=glyphs[Math.floor(rand(0,glyphs.length))];
        }
        s.textContent=arr.join("");
@@ -805,9 +993,9 @@ var setups={
    document.body.style.setProperty("--ghost",c.gh);
    var spans=quote.querySelectorAll(".w");
    spans[spans.length-1].classList.add("last");
-   var ghost=mk("clash-ghost");ghost.textContent=QUOTE;
+   var ghost=mk("clash-ghost");ghost.textContent=Q.t;
    ghost.style.font="inherit";ghost.style.cssText+=
-     ";font-family:'Bebas Neue';text-transform:uppercase;letter-spacing:.04em;"+
+     ";font-family:'Bebas Neue',var(--fb-display);text-transform:uppercase;letter-spacing:.04em;"+
      "line-height:.94;text-align:justify;width:100%";
    quote.appendChild(ghost);
  },
@@ -819,7 +1007,7 @@ var setups={
      var cls="w pwr"+(i===broke?" broke":"");
      return '<span class="'+cls+'" style="animation-delay:'+
        (i*0.045).toFixed(3)+'s,'+rand(2,9).toFixed(1)+'s">'+w+'</span>';
-   }).join(" ");
+   }).join(JOIN);
    quote.querySelectorAll(".broke").forEach(function(s){
      s.style.setProperty("--fk",rand(3,7).toFixed(1)+"s");
    });
@@ -835,11 +1023,11 @@ var setups={
    stage.insertBefore(mk("sw-sun"),fitwrap);
  },
  kinetic:function(){
-   var accentWord=pick(["friction","invisible","intent","energy"]);
+   var accent=pick(["friction","invisible","intent","energy"]);
    quote.innerHTML=words.map(function(w){
-     var acc=clean(w)===accentWord?" accent":"";
+     var acc=isMark(w,accent)?" accent":"";
      return '<span class="w'+acc+'">'+w+'</span>';
-   }).join(" ");
+   }).join(JOIN);
  },
  liquid:function(){
    basicRender();
@@ -851,17 +1039,17 @@ var setups={
  concrete:function(){
    var emph=pick(["friction","silos","intent"]);
    quote.innerHTML=words.map(function(w){
-     var c=clean(w),cls="w",extra="";
-     if(c==="silos")cls+=" silos";
-     if(c==="friction")cls+=" friction";
-     if(c==="invisible")cls+=" invisible";
-     if(c==="energy")cls+=" energy";
-     if(c==="duplicating"||c==="decisions"){
+     var cls="w",extra="";
+     if(isMark(w,"silos"))cls+=" silos";
+     if(isMark(w,"friction"))cls+=" friction";
+     if(isMark(w,"invisible"))cls+=" invisible";
+     if(isMark(w,"energy"))cls+=" energy";
+     if(isMark(w,"duplicating")||isMark(w,"decisions")){
        cls+=" ghost";extra=' data-t="'+w+'"';
      }
-     if(c===emph)cls+=" big";
+     if(isMark(w,emph))cls+=" big";
      return '<span class="'+cls+'"'+extra+'>'+w+'</span>';
-   }).join(" ");
+   }).join(JOIN);
  },
  cinema:function(){
    basicRender();
@@ -926,8 +1114,8 @@ function revealWords(){
     s.style.setProperty("--d",t.toFixed(3)+"s");
     var tx=(s.textContent||"").trim();
     t+=step;
-    if(/[,;:]$/.test(tx))t+=step*1.7;
-    if(/\.$/.test(tx))t+=step*3;
+    if(/[,;:،؛、，：]$/.test(tx))t+=step*1.7;
+    if(/[.。।!؟]$/.test(tx))t+=step*3;
   });
 }
 
