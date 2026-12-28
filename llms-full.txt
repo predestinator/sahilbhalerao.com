@@ -1,0 +1,113 @@
+# Sahil Bhalerao
+
+> Sahil Bhalerao is an independent creator building Kinetic, an open protocol formerly called FeedForward, and writing about AI Grammar. This file is a machine-readable summary of https://sahilbhalerao.com/. Primary pages on the site hold the full crawlable text.
+
+## Identity
+- Name: Sahil Bhalerao
+- Also known as: maybeSahil, predestinator, @hoiltepahu
+- ORCID: 0009-0004-9452-2121
+- Site: https://sahilbhalerao.com/
+- About: https://sahilbhalerao.com/about/
+
+Sahil Bhalerao is an independent creator and self-taught builder. He is building his own stack: Kinetic as an internet substrate, AI Grammar as a semantic layer, OpenPhoneKernel as a hardware kernel, VUI as a voice interface, and public GitHub experiments.
+
+## Profiles
+- X: https://x.com/hoiltepahu
+- GitHub: https://github.com/predestinator
+- LinkedIn: https://www.linkedin.com/in/sahilbhalerao/
+- Devpost: https://devpost.com/sahil-netwin
+- ORCID: https://orcid.org/0009-0004-9452-2121
+
+## Kinetic
+Page: https://sahilbhalerao.com/kinetic/
+
+Kinetic is Sahil Bhalerao's open protocol. It was renamed from FeedForward on 26 Nov 2026. Related earlier names include FeedForward 0.2. An older GitHub bio still uses the name IPVP.
+
+The Kinetic implementation repos are currently private. The Kinetic page documents the protocol's name, thesis, and design principles from Sahil's own writing.
+
+Principles, in his words:
+- "Bitcoin is 2D. Kinetic is 3D. (Feedforward is now Kinetic)" (26 Nov 2026)
+- "Why just verify transaction/currency / Let's verify more.."
+- "One primitive being that the network remains and the privacy remains. One network protocol, end user privacy always given." (22 Aug 2026)
+- "A protocol for DPI that anyone can use to make their data Subscribable and opensdk for anyone to use it." (15 Dec 2026)
+- "I had this idea of AI internet, basically a flow to which any harness mcp can connect to." (9 Sep 2026)
+- "It can be any link." (30 Jul 2026)
+- "a protocol. This needs to be global. That's the point. And uncontrolled of sorts, like no one is controlling IPv4" (22 Nov 2026)
+- "Can we build a universal resolver that lets existing people, data, machines, organizations and systems establish controlled relationships without surrendering their autonomy?" (21 Aug 2026)
+
+Design notes, marked as design notes on the Kinetic page: EDGE as a persistent directed relationship; CALL; adapters git, pay, msg, fs; semantic layer does not POST except through the protocol as a signed CALL after evidence.
+
+## AI Grammar
+Page: https://sahilbhalerao.com/ai-grammar/
+Source: https://x.com/hoiltepahu/status/2056096368729686507
+Published: 17 May 2026 (X Article dated 18 May 2026 IST)
+
+AI Grammar is the name of his thesis and his X Article. He has also called it a universal coordination grammar.
+
+Selected lines:
+- "Grammar is not the sentence itself. Grammar is the structure that allows meaning to move coherently between entities."
+- "The semantic layer should not replace reality. It should organize ambiguity before commitment."
+- "The AI does not become reality itself. It becomes a semantic interpretation layer sitting between raw human ambiguity and deterministic operational systems."
+- "I am trying to build semantic continuity systems."
+- "Maybe that is what infrastructure really is: a stable grammar for collective existence."
+- Closing line used on the quote artwork: "Humans spend enormous amounts of energy translating between silos: renaming, reorganizing, re-entering, explaining context again, duplicating decisions, routing information manually, carrying intent across systems. That friction becomes invisible because civilization normalized it."
+
+## OpenPhoneKernel
+Page: https://sahilbhalerao.com/openphonekernel/
+- "The other day I researched the true OS of a smartphone is a kernel. OpenPhoneKernel. OPK." (20 Dec 2026)
+- Related: open hardware, XDA-era hobbyist phones, cheap unlockable devices.
+
+## Thesis
+Page: https://sahilbhalerao.com/thesis/
+
+Six themes:
+1. Ownership
+2. Agency
+3. Community
+4. Value creation
+5. Interoperability
+6. Trust
+
+## Work
+Page: https://sahilbhalerao.com/work/
+
+Independent projects:
+- VUI (formerly BolKhata): https://vui.fly.dev and https://vui.fly.dev/deck
+- Kinetic: https://sahilbhalerao.com/kinetic/
+- AI Grammar: https://sahilbhalerao.com/ai-grammar/
+- OpenPhoneKernel: https://sahilbhalerao.com/openphonekernel/
+
+Public GitHub repos under predestinator:
+- https://github.com/predestinator/sahilbhalerao.com
+- https://github.com/predestinator/clearshot
+- https://github.com/predestinator/sellerpilot
+- https://github.com/predestinator/citedesk
+- https://github.com/predestinator/rulesminion
+- https://github.com/predestinator/nominee
+- https://github.com/predestinator/tapedex
+- https://github.com/predestinator/strike-pm (live: https://predestinator.github.io/strike-pm/)
+- https://github.com/predestinator/hisaab
+- https://github.com/predestinator/rukja
+- https://github.com/predestinator/proof-of-install
+- https://github.com/predestinator/tollgate
+- https://github.com/predestinator/sarkari-api-status
+- https://github.com/predestinator/service-distance
+- https://github.com/predestinator/bnb-nym-tattle
+- https://github.com/predestinator/gully-parking
+- https://github.com/predestinator/opengame-saraf-counter
+- https://github.com/predestinator/teen-quote
+- https://github.com/predestinator/pump-fingerprint
+- https://github.com/predestinator/trolley-light
+
+## Notes
+Page: https://sahilbhalerao.com/notes/
+Filtered public-safe technical observations from Sahil's writing.
+
+## Quote artwork
+Page: https://sahilbhalerao.com/quote/
+The previous homepage quote art is preserved here.
+
+## Other pages
+- Links: https://sahilbhalerao.com/links/
+- Short summary: https://sahilbhalerao.com/llms.txt
+- Sitemap: https://sahilbhalerao.com/sitemap.xml

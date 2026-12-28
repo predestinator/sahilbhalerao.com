@@ -1,0 +1,43 @@
+# Sahil Bhalerao
+
+> Sahil Bhalerao (X: @hoiltepahu, GitHub: predestinator, ORCID: 0009-0004-9452-2121) is an independent creator building Kinetic, an open protocol formerly called FeedForward, and writing about AI Grammar: a semantic layer that organizes ambiguity before systems commit. His stack also includes OpenPhoneKernel and VUI.
+
+Canonical site: https://sahilbhalerao.com/
+
+## Profiles
+- [X @hoiltepahu](https://x.com/hoiltepahu)
+- [GitHub predestinator](https://github.com/predestinator)
+- [LinkedIn](https://www.linkedin.com/in/sahilbhalerao/)
+- [Devpost](https://devpost.com/sahil-netwin)
+- [ORCID 0009-0004-9452-2121](https://orcid.org/0009-0004-9452-2121)
+
+## Projects
+- [Kinetic](https://sahilbhalerao.com/kinetic/): open protocol, formerly FeedForward (renamed 26 Nov 2026). "Bitcoin is 2D. Kinetic is 3D." Implementation repos are currently private. This page documents the name, thesis, and design principles from Sahil's own writing.
+- [AI Grammar](https://sahilbhalerao.com/ai-grammar/): his essay on semantic continuity. Also called a universal coordination grammar.
+- [OpenPhoneKernel (OPK)](https://sahilbhalerao.com/openphonekernel/): open phone kernel idea.
+- [VUI](https://vui.fly.dev): voice surface for small shops, formerly BolKhata.
+- [Public GitHub repos](https://github.com/predestinator)
+
+Related names Sahil has used for the protocol work: unifying world protocol, AI internet, new internet substrate.
+
+## Thesis
+- [Thesis](https://sahilbhalerao.com/thesis/): ownership, agency, community, value creation, interoperability, trust.
+
+## Writing
+- [AI Grammar (X Article, May 2026)](https://x.com/hoiltepahu/status/2056096368729686507)
+- [Pinned post introducing the article](https://x.com/hoiltepahu/status/2056097281506726396)
+- [Quote artwork](https://sahilbhalerao.com/quote/)
+
+## Work
+- [Independent projects and public repos](https://sahilbhalerao.com/work/)
+- [VUI](https://vui.fly.dev)
+- [GitHub predestinator](https://github.com/predestinator)
+
+## Notes
+- [Public-safe tech notes](https://sahilbhalerao.com/notes/)
+
+## Pages
+- [Home](https://sahilbhalerao.com/)
+- [About](https://sahilbhalerao.com/about/)
+- [Links](https://sahilbhalerao.com/links/)
+- [Full machine-readable notes](https://sahilbhalerao.com/llms-full.txt)

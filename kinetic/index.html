@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#f4f0e6">
+  <title>Kinetic protocol, formerly FeedForward | Sahil Bhalerao</title>
+  <meta name="description" content="Kinetic is Sahil Bhalerao's open protocol, formerly FeedForward. This page documents the name, thesis, and design principles. Implementation repos are currently private.">
+  <link rel="canonical" href="https://sahilbhalerao.com/kinetic/">
+  <meta name="robots" content="index, follow">
+  <meta name="author" content="Sahil Bhalerao">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Sahil Bhalerao">
+  <meta property="og:url" content="https://sahilbhalerao.com/kinetic/">
+  <meta property="og:title" content="Kinetic protocol, formerly FeedForward | Sahil Bhalerao">
+  <meta property="og:description" content="Kinetic is Sahil Bhalerao's open protocol, formerly FeedForward. Implementation repos are currently private.">
+  <meta property="og:image" content="https://sahilbhalerao.com/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Sahil Bhalerao. Kinetic, AI Grammar, and the silos quote.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@hoiltepahu">
+  <meta name="twitter:creator" content="@hoiltepahu">
+  <meta name="twitter:title" content="Kinetic protocol, formerly FeedForward | Sahil Bhalerao">
+  <meta name="twitter:description" content="Kinetic is Sahil Bhalerao's open protocol, formerly FeedForward. Implementation repos are currently private.">
+  <meta name="twitter:image" content="https://sahilbhalerao.com/og.png">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/icon-512.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="stylesheet" href="/css/site.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Person",
+        "@id": "https://sahilbhalerao.com/#person",
+        "name": "Sahil Bhalerao",
+        "url": "https://sahilbhalerao.com/"
+      },
+      {
+        "@type": "CreativeWork",
+        "@id": "https://sahilbhalerao.com/kinetic/#kinetic",
+        "name": "Kinetic",
+        "alternateName": ["FeedForward", "FeedForward 0.2"],
+        "url": "https://sahilbhalerao.com/kinetic/",
+        "creator": { "@id": "https://sahilbhalerao.com/#person" },
+        "dateModified": "2026-11-26",
+        "abstract": "An open protocol for verifying more than transactions, with end-user privacy as a primitive and personal and DPI data subscribable by default. Formerly called FeedForward. Implementation repos are currently private."
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://sahilbhalerao.com/kinetic/#page",
+        "url": "https://sahilbhalerao.com/kinetic/",
+        "name": "Kinetic",
+        "about": { "@id": "https://sahilbhalerao.com/kinetic/#kinetic" },
+        "isPartOf": { "@id": "https://sahilbhalerao.com/#website" }
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://sahilbhalerao.com/#website",
+        "url": "https://sahilbhalerao.com/",
+        "name": "Sahil Bhalerao"
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/">Sahil Bhalerao</a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="/">Home</a>
+        <a href="/about/">About</a>
+        <a href="/kinetic/" aria-current="page">Kinetic</a>
+        <a href="/ai-grammar/">AI Grammar</a>
+        <a href="/thesis/">Thesis</a>
+        <a href="/work/">Work</a>
+        <a href="/notes/">Notes</a>
+        <a href="/links/">Links</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <article class="wrap prose">
+      <p class="kicker">Protocol</p>
+      <h1>Kinetic</h1>
+      <p class="lede">Kinetic is Sahil Bhalerao's open protocol. It was formerly called FeedForward. He renamed it on 26 Nov 2026.</p>
+
+      <div class="status">
+        <p>The Kinetic implementation repos are currently private. This page documents the protocol's name, thesis, and design principles from Sahil's own writing.</p>
+      </div>
+
+      <h2 id="names">Names</h2>
+      <p>Current name: Kinetic. Former names: FeedForward, FeedForward 0.2. Roots include Kinetic-Card (Dec 2024) and DID / tokenomics threads from late 2024. An older GitHub bio still uses the name IPVP.</p>
+      <blockquote>
+        <p>Bitcoin is 2D. Kinetic is 3D. (Feedforward is now Kinetic)</p>
+        <footer>26 Nov 2026</footer>
+      </blockquote>
+      <p>Related names he has used for the same direction of work:</p>
+      <ul>
+        <li><a href="/ai-grammar/">AI Grammar</a>, also called a universal coordination grammar</li>
+        <li>Unifying world protocol</li>
+        <li>AI internet</li>
+        <li>New internet substrate</li>
+      </ul>
+      <blockquote>
+        <p>Yeah, definitely you can say universal coordination grammar.</p>
+        <footer>21 Jul 2026</footer>
+      </blockquote>
+      <blockquote>
+        <p>I had this idea of AI internet, basically a flow to which any harness mcp can connect to. Unifying world protocol is definitely the first step</p>
+        <footer>9 Sep 2026</footer>
+      </blockquote>
+      <blockquote>
+        <p>Therefore this is a new internet substrate / An app and an hardware to see internet differently and participate differently</p>
+        <footer>26 Nov 2026</footer>
+      </blockquote>
+
+      <h2 id="verification">3D verification</h2>
+      <blockquote>
+        <p>Bitcoin is 2D. Kinetic is 3D.</p>
+        <footer>26 Nov 2026</footer>
+      </blockquote>
+      <blockquote>
+        <p>Why just verify transaction/currency / Let's verify more..</p>
+        <footer>26 Nov 2026</footer>
+      </blockquote>
+
+      <h2 id="privacy">Privacy as a primitive</h2>
+      <blockquote>
+        <p>One primitive being that the network remains and the privacy remains. One network protocol, end user privacy always given.</p>
+        <footer>22 Aug 2026</footer>
+      </blockquote>
+      <blockquote>
+        <p>Unless SIMs are solved, privacy is a myth.</p>
+        <footer><a href="https://x.com/hoiltepahu/status/2134498848156557485">X, 20 Dec 2026</a></footer>
+      </blockquote>
+
+      <h2 id="subscribable">Subscribable personal and DPI data</h2>
+      <blockquote>
+        <p>A protocol for DPI that anyone can use to make their data Subscribable and opensdk for anyone to use it.</p>
+        <footer><a href="https://x.com/hoiltepahu/status/2132783587737166017">X, 15 Dec 2026</a></footer>
+      </blockquote>
+
+      <h2 id="links">Link-based connection</h2>
+      <p>Any harness or MCP should be able to connect. The connection is a link.</p>
+      <blockquote>
+        <p>I had this idea of AI internet, basically a flow to which any harness mcp can connect to.</p>
+        <footer>9 Sep 2026</footer>
+      </blockquote>
+      <blockquote>
+        <p>Also am open to the possibility of building connector but again different ai different connectors, so it has to work on a link. It can be any link.</p>
+        <footer>30 Jul 2026</footer>
+      </blockquote>
+      <blockquote>
+        <p>And if it's about bridging then why not full fidelity and native? Why such dumbass limitations.</p>
+        <footer>13 Jun 2026</footer>
+      </blockquote>
+
+      <h2 id="open">Open and uncontrolled</h2>
+      <blockquote>
+        <p>Am creating my own protocol but open source and very easily adoptable for all ids in the world.</p>
+        <footer>7 May 2025</footer>
+      </blockquote>
+      <blockquote>
+        <p>a protocol. This needs to be global. That's the point. And uncontrolled of sorts, like no one is controlling IPv4</p>
+        <footer>22 Nov 2026</footer>
+      </blockquote>
+
+      <h2 id="resolver">Universal resolver</h2>
+      <blockquote>
+        <p>Can we build a universal resolver that lets existing people, data, machines, organizations and systems establish controlled relationships without surrendering their autonomy?</p>
+        <footer><a href="https://x.com/hoiltepahu/status/2090882584029053209">X, 21 Aug 2026</a></footer>
+      </blockquote>
+
+      <h2 id="primitives">Primitives, as design notes</h2>
+      <p>The following lines are design notes. They need Sahil's confirmation before they are treated as a finished spec.</p>
+      <blockquote>
+        <p>need is strong primitives that will work and that I can work around with.</p>
+        <footer>21 Jul 2026</footer>
+      </blockquote>
+      <p>Notes from 23 Aug 2026 describe EDGE as "a persistent directed relationship" and CALL, with adapters git, pay, msg, fs, and: "Semantic layer does not POST except through the protocol as a signed CALL after evidence."</p>
+      <blockquote>
+        <p>The interception should be great and real so no ai can bypass it.</p>
+        <footer>11 Oct 2026</footer>
+      </blockquote>
+
+      <h2>Related pages</h2>
+      <ul>
+        <li><a href="/ai-grammar/">AI Grammar</a></li>
+        <li><a href="/thesis/">Thesis</a></li>
+        <li><a href="/openphonekernel/">OpenPhoneKernel</a></li>
+      </ul>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <nav aria-label="Footer">
+        <a href="/">Home</a>
+        <a href="/about/">About</a>
+        <a href="/ai-grammar/">AI Grammar</a>
+        <a href="/openphonekernel/">OpenPhoneKernel</a>
+        <a href="/thesis/">Thesis</a>
+        <a href="/work/">Work</a>
+        <a href="/notes/">Notes</a>
+        <a href="/links/">Links</a>
+        <a href="/quote/">Quote</a>
+      </nav>
+      <nav aria-label="Profiles">
+        <a href="https://x.com/hoiltepahu">X</a>
+        <a href="https://github.com/predestinator">GitHub</a>
+        <a href="https://www.linkedin.com/in/sahilbhalerao/">LinkedIn</a>
+        <a href="https://orcid.org/0009-0004-9452-2121">ORCID</a>
+      </nav>
+      <p>Sahil Bhalerao · sahilbhalerao.com</p>
+    </div>
+  </footer>
+</body>
+</html>
