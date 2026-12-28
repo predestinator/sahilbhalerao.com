@@ -1,13 +1,13 @@
 {
-  "name": "sahilbhalerao.com",
-  "short_name": "sahilbhalerao",
-  "description": "One quote, rendered in an ever-changing form on every visit.",
+  "name": "Sahil Bhalerao",
+  "short_name": "Sahil Bhalerao",
+  "description": "Sahil Bhalerao is an independent creator building Kinetic, AI Grammar, OpenPhoneKernel, and VUI.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#0d0d0f",
-  "theme_color": "#0d0d0f",
+  "background_color": "#f4f0e6",
+  "theme_color": "#f4f0e6",
   "icons": [
     { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
     { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
